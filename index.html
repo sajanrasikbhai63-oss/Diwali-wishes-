@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '6d2b8129357d34a20b3485c70d4ec806',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/6d2b8129357d34a20b3485c70d4ec806/invoke.js"></script>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिवाली की जादुई शुभकामनाएँ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+
+        body {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #4c0000, #800000, #000033, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting h1 {
+            color: #FFD700; /* Golden Yellow */
+            font-size: 28px;
+            margin: 0;
+            text-shadow: 2px 2px 10px #ff9800;
+        }
+
+        .diya-container {
+            margin: 25px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .diya {
+            width: 150px;
+            height: auto;
+            filter: drop-shadow(0 0 25px #ff9800);
+            animation: glowingDiya 2s ease-in-out infinite;
+            transition: transform 0.3s;
+        }
+        .diya:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes glowingDiya {
+            0%, 100% { filter: drop-shadow(0 0 25px #ff9800); }
+            50% { filter: drop-shadow(0 0 40px #ff4500); }
+        }
+        
+        .instruction {
+            color: #f0e68c;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            margin-top: 15px;
+            width: calc(100% - 24px);
+            border: 1px solid #FFD700;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        input::placeholder {
+            color: #ccc;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #FFC107, #FF9800);
+            color: #4c0000;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.6);
+        }
+
+        /* Fireworks styles */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: none; /* Initially hidden */
+        }
+        
+        .happy-diwali-msg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 5rem;
+            color: white;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ffc107, 0 0 30px #ff9800;
+            font-weight: bold;
+            z-index: 9999;
+            display: none; /* Initially hidden */
+            animation: showDiwaliMsg 3s forwards;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes showDiwaliMsg {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="greeting" class="greeting"></div>
+
+        <div class="diya-container" onclick="triggerFireworks()">
+            <!-- Dipak GIF added here -->
+            <img src="dipak.gif" alt="जादुई दिया" class="diya">
+            <p class="instruction">इस जादुई दीये को छुएं!</p>
+        </div>
+
+        <div id="input-section">
+            <input type="text" id="name" placeholder="अपना नाम यहाँ लिखें">
+            <button onclick="shareOnWhatsApp()">WhatsApp पर शुभकामना भेजें</button>
+        </div>
+    </div>
+    
+    <div class="fireworks-container" id="fireworks-container"></div>
+    <div class="happy-diwali-msg" id="diwali-message">Happy Diwali!</div>
+    
+    <!-- Fireworks JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.2/dist/index.umd.js"></script>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+            const greetingElement = document.getElementById('greeting');
+            
+            if (fromName) {
+                greetingElement.innerHTML = `<h1>${decodeURIComponent(fromName)} की ओर से<br>दिवाली की शुभकामनाएँ!</h1>`;
+            } else {
+                greetingElement.innerHTML = `<h1>शुभ दीपावली!</h1>`;
+            }
+        };
+
+        function shareOnWhatsApp() {
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value;
+            if (name.trim() !== '') {
+                const baseUrl = window.location.href.split('?')[0];
+                const newUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                const message = `🪔✨ *${name}* की तरफ से आपको और आपके पूरे परिवार को कुछ भेजा है देखने के लिए नीचे दिए गए लिंक पर क्लिक करें! ✨🪔:\n👇\n${newUrl}`;
+                const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            } else {
+                alert('कृपया अपना नाम दर्ज करें!');
+            }
+        }
+        
+        let fireworksStarted = false;
+        function triggerFireworks() {
+            if (fireworksStarted) return;
+            fireworksStarted = true;
+
+            const container = document.getElementById('fireworks-container');
+            container.style.display = 'block';
+            
+            const fireworks = new Fireworks.default(container, {
+                rocketsPoint: { min: 0, max: 100 },
+                hue: { min: 0, max: 360 },
+                delay: { min: 30, max: 60 },
+                speed: 2,
+                acceleration: 1.05,
+                friction: 0.97,
+                gravity: 1.5,
+                particles: 90,
+                traceSpeed: 3,
+                explosion: 5,
+                intensity: 30,
+                flickering: 50,
+                lineStyle: 'round'
+            });
+
+            fireworks.start();
+            
+            // Show Happy Diwali message
+            document.getElementById('diwali-message').style.display = 'block';
+
+            // Stop fireworks after some time
+            setTimeout(() => {
+                fireworks.stop();
+                container.style.display = 'none';
+                document.getElementById('diwali-message').style.display = 'none';
+                fireworksStarted = false; // Allow clicking again
+            }, 6000); // Fireworks will run for 6 seconds
+        }
+    </script>
+
+</body>
+
+</html>
